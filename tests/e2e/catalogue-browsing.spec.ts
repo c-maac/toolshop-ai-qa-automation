@@ -50,6 +50,43 @@ async function extractPrices(cards: Locator): Promise<number[]> {
   return prices;
 }
 
+async function visiblePricesAreAscending(page: Page): Promise<boolean> {
+  const cards = productCard(page);
+  const prices: number[] = [];
+  for (let index = 0; index < (await cards.count()); index++) {
+    const text = await cards.nth(index).innerText();
+    const match = text.match(/\$(\d+(?:\.\d+)?)/);
+    if (!match) return false;
+    prices.push(Number(match[1]));
+  }
+
+  return (
+    prices.length > 1 &&
+    prices.every((price, index) => index === 0 || price >= prices[index - 1])
+  );
+}
+
+async function visibleProductsHavePrices(page: Page): Promise<boolean> {
+  const cards = productCard(page);
+  if ((await cards.count()) < 2) return false;
+  for (let index = 0; index < (await cards.count()); index++) {
+    if (!(await cards.nth(index).innerText()).match(/\$\d+(?:\.\d+)?/)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isCatalogueProductsResponse(response: {
+  url(): string;
+}): boolean {
+  const url = new URL(response.url());
+  return (
+    url.origin === "https://api.practicesoftwaretesting.com" &&
+    url.pathname === "/products"
+  );
+}
+
 test.describe("Catalogue browsing", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -200,33 +237,32 @@ test.describe("Catalogue browsing", () => {
   });
 
   test("sorting remains active across pagination", async ({ page }) => {
+    await expect.poll(() => visibleProductsHavePrices(page)).toBe(true);
     const sort = page.getByRole("combobox", { name: "sort" });
+    const sortedPageOneResponse = page.waitForResponse(
+      isCatalogueProductsResponse,
+    );
     await sort.selectOption({ label: "Price (Low - High)" });
     await expect(sort).toHaveValue("price,asc");
+    expect((await sortedPageOneResponse).status()).toBe(200);
 
-    const prices = await extractPrices(productCard(page));
-    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+    await expect.poll(() => visiblePricesAreAscending(page)).toBe(true);
     const pageOneProducts = await visibleProductHrefs(page);
 
+    const sortedPageTwoResponse = page.waitForResponse(
+      isCatalogueProductsResponse,
+    );
     await page.getByRole("button", { name: "Page-2", exact: true }).click();
+    expect((await sortedPageTwoResponse).status()).toBe(200);
     await expect(
       page
         .getByRole("button", { name: "Page-2", exact: true })
         .locator("xpath=.."),
-    ).toHaveAttribute("class", /active/);
+    )    .toHaveAttribute("class", /active/);
     await expect(sort).toHaveValue("price,asc");
-    await expect
-      .poll(() => visibleProductHrefs(page))
-      .not.toEqual(pageOneProducts);
+    await expect.poll(() => visibleProductHrefs(page)).not.toEqual(pageOneProducts);
 
-    await expect
-      .poll(async () => {
-        const pageTwoPrices = await extractPrices(productCard(page));
-        return pageTwoPrices.every(
-          (price, index) => index === 0 || price >= pageTwoPrices[index - 1],
-        );
-      })
-      .toBe(true);
+    await expect.poll(() => visiblePricesAreAscending(page)).toBe(true);
   });
 
   test("empty search results feedback", async ({ page }) => {
