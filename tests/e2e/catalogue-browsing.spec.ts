@@ -298,6 +298,12 @@ test.describe("Catalogue browsing", () => {
     ).toBeVisible();
 
     await page.reload();
+    await expect(
+      page.getByRole("heading", {
+        name: "Practice Software Testing - Toolshop",
+        exact: true,
+      }),
+    ).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Search" })).toHaveValue("");
     await expect(
       page.getByRole("heading", { name: "Searched for: hammer", exact: true }),
