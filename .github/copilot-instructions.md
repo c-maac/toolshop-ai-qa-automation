@@ -75,7 +75,7 @@ Use the following locations for project files.
 - `docs/ai-workflow.md`: Documentation for the AI-assisted test workflow.
 - `docs/test-scopes/`: Human-authored test scopes that define approved scope,
   priorities, risks, assumptions, and boundaries.
-- `specs/`: Detailed test plans produced by the Playwright planner for test
+- `specs/`: Test plans produced by the Playwright planner for test
   generation.
 - `tests/`: Playwright test files.
 
@@ -101,9 +101,8 @@ Use GitHub Copilot Agent Mode as the coding agent for this repository.
 Use Playwright MCP and Playwright Test Agents as part of the testing workflow:
 
 - Playwright MCP enables browser interaction and inspection.
-- The Playwright planner agent explores the application and creates or updates
-  a detailed test plan in `specs/`.
-- The Playwright generator agent converts an approved detailed test plan into
+- The Playwright planner agent explores the application and creates or updates a test plan in `specs/`.
+- The Playwright generator agent converts an approved test plan into
   Playwright tests under `tests/`.
 - The Playwright healer agent investigates failing tests and proposes repairs.
 
@@ -113,19 +112,17 @@ Use the following workflow when creating or changing automated tests.
 2. Do not create, modify, rename, move, or delete files under
    `docs/test-scopes/` unless explicitly requested.
 3. Use only the prompt file specified by the user in `.github/prompts/`.
-4. Use the approved test scope, feature or area, and detailed test plan output
-   path provided by the user when invoking the prompt.
-5. Use the Playwright planner to create or update the detailed test plan in
-   `specs/`.
-6. Treat the detailed test plan as proposed until the user explicitly approves
-   it.
-7. Wait for approval before generating tests.
-8. Use the prompt file specified by the user in `.github/prompts/` to create
+4. Use the approved test scope, feature or area, and test plan output path
+   provided by the user when invoking the prompt.
+5. Treat the completed test plan as proposed until the user explicitly
+   approves it.
+6. Wait for user approval of the test plan before generating tests.
+7. Use the prompt file specified by the user in `.github/prompts/` to create
    or update tests under `tests/`.
-9. Use the prompt file specified by the user in `.github/prompts/` to review
-   the detailed test plan and generated tests.
-10. Run the relevant local checks and tests.
-11. Update `docs/ai-workflow.md` only when the workflow, tools, constraints,
+8. Use the prompt file specified by the user in `.github/prompts/` to review
+   the test plan and generated tests.
+9. Run the relevant local checks and tests.
+10. Update `docs/ai-workflow.md` only when the workflow, tools, constraints,
     review rules, or validation rules change.
 
 Do not create tests without an approved test scope or an explicit request to
@@ -156,7 +153,7 @@ Ask for approval before creating or modifying `docs/ai-workflow.md`.
 Store test strategy, risks, scope decisions, and approved test scopes under
 `docs/test-scopes/`.
 
-Store detailed test plans produced by the Playwright planner under `specs/`.
+Store test plans produced by the Playwright planner under `specs/`.
 
 Store the AI workflow, AI usage rules, review process, and workflow decisions
 in `docs/ai-workflow.md`.
@@ -175,7 +172,7 @@ Examples of changes that require an AI-workflow documentation update:
 - Adding or changing a custom command or prompt file
 - Changing when human approval is required
 - Changing the planner, generator, or healer workflow
-- Changing how test scopes, detailed test plans, or test results are reviewed
+- Changing how test scopes, test plans, or test results are reviewed
 - Adding or changing a quality rule or guardrail
 - Changing the definition of when work is complete
 
