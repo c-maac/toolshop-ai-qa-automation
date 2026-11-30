@@ -67,6 +67,7 @@ User goal: Open the storefront and see Page 1 of the product grid with each card
 Exact user action: Open `/`, wait for the catalogue grid and pagination to render, and select one visible product card.
 
 Steps:
+
 1. Navigate to `https://practicesoftwaretesting.com/`.
 2. Wait for product cards and pagination controls to render.
 3. Select the first visible product card.
@@ -75,6 +76,7 @@ Steps:
 Expected route or URL change: The URL changes from `/` to `/product/{productId}`.
 
 Minimum assertions:
+
 - The page displays at least 1 product card.
 - Each displayed product card displays an image, a title, and a price.
 - The pagination bar displays Page 1 and a Next control.
@@ -97,12 +99,14 @@ User goal: Type a keyword and submit to see matching products and updated pagina
 Exact user action: Enter `hammer` in Search, submit it, verify matches, then clear the search.
 
 Steps:
+
 1. Navigate to `/`.
 2. Enter `hammer` in the Search textbox.
 3. Select the Search button.
 4. Select the X control beside Search.
 
 Minimum assertions:
+
 - After submission, a visible heading contains `Searched for: hammer`.
 - Every displayed product title contains `Hammer` in the name.
 - The pagination control reflects the reduced result set.
@@ -125,6 +129,7 @@ User goal: Select category, brand, sustainability, and price range filters to na
 Exact user action: Apply parent category `Hand Tools`, brand `ForgeFlex Tools`, eco-friendly, and a price range, then uncheck each control separately.
 
 Steps:
+
 1. Navigate to `/`.
 2. Select the `Hand Tools` category checkbox.
 3. Verify child subcategory controls are selected.
@@ -137,6 +142,7 @@ Steps:
 10. Restore the price range to the default endpoints.
 
 Minimum assertions:
+
 - Selecting `Hand Tools` selects its child subcategory controls.
 - Selecting each filter changes the displayed product set according to the selected control.
 - Each displayed product belongs to the selected category or child category after category selection.
@@ -164,11 +170,13 @@ User goal: Navigate to Page 3, apply a filter that reduces the result set, and r
 Exact user action: Navigate to Page 3, select `Hand Tools`, and verify the resulting view is Page 1.
 
 Steps:
+
 1. Navigate to `/`.
 2. Select pagination button `Page-3`.
 3. Select `Hand Tools`.
 
 Minimum assertions:
+
 - Before filtering, Page 3 is active.
 - After category selection, Page 1 is active.
 - The category checkbox `Hand Tools` is checked.
@@ -190,12 +198,14 @@ User goal: Select a sort order and keep it active while moving to another page.
 Exact user action: Select `Price (Low - High)`, navigate to Page 2, and verify sort remains selected.
 
 Steps:
+
 1. Navigate to `/`.
 2. Select `Price (Low - High)` in the sort combobox.
 3. Wait for the grid to reorder.
 4. Select Page 2.
 
 Minimum assertions:
+
 - The sort combobox displays `Price (Low - High)`.
 - The displayed prices on Page 1 are in ascending numeric order.
 - Page 2 is active after navigation.
@@ -217,11 +227,13 @@ User goal: Enter a term that matches zero products and see a clear empty-state m
 Exact user action: Submit `zzzz-no-such-catalogue-item` in Search.
 
 Steps:
+
 1. Navigate to `/`.
 2. Enter `zzzz-no-such-catalogue-item` in the Search textbox.
 3. Select the Search button.
 
 Minimum assertions:
+
 - The heading text is `Searched for: zzzz-no-such-catalogue-item`.
 - The paragraph text is `0 products found for 'zzzz-no-such-catalogue-item'`.
 - The text `There are no products found.` is visible.
@@ -244,12 +256,14 @@ User goal: Apply a search or filter, verify the grid updates minimally, then ref
 Exact user action: Apply `hammer` search, refresh the browser, and verify the default state is restored.
 
 Steps:
+
 1. Navigate to `/`.
 2. Enter `hammer` in Search and submit it.
 3. Confirm the positive search heading is visible.
 4. Reload the page.
 
 Minimum assertions:
+
 - The Search textbox is empty after reload.
 - The `Searched for: hammer` heading is absent after reload.
 - The default baseline grid is visible.
@@ -271,6 +285,7 @@ The following API cases are proposed for approval and are not pre-approved.
 Method and path: `GET /products?page=1`
 
 Steps:
+
 1. Send a GET request with `page=1`.
 
 Expected HTTP status: 200
@@ -278,6 +293,7 @@ Expected HTTP status: 200
 Observable behavior: The response is a paginated catalogue result containing product rows and pagination metadata.
 
 Minimum assertions:
+
 - `data` is an array.
 - `current_page` is the integer `1`.
 - `per_page` is an integer.
@@ -296,6 +312,7 @@ Open questions: None.
 Method and path: `GET /products/search?q=hammer&page=1`
 
 Steps:
+
 1. Send a GET request with query `q=hammer` and `page=1`.
 
 Expected HTTP status: 200
@@ -303,6 +320,7 @@ Expected HTTP status: 200
 Observable behavior: The response contains product rows matching the hammer keyword and pagination metadata.
 
 Minimum assertions:
+
 - `data` is an array.
 - `total` is an integer greater than `0`.
 - Every returned product name contains `Hammer`.
@@ -320,6 +338,7 @@ Open questions: None.
 Method and path: `GET /products/search?q=zzzz-no-such-catalogue-item&page=1`
 
 Steps:
+
 1. Send a GET request with the no-match query and `page=1`.
 
 Expected HTTP status: 200
@@ -327,6 +346,7 @@ Expected HTTP status: 200
 Observable behavior: The response has an empty product array and a zero result total.
 
 Minimum assertions:
+
 - `data` is an empty array.
 - `total` is the integer `0`.
 - `current_page` is the integer `1`.
@@ -342,6 +362,7 @@ Open questions: None.
 Method and path: `GET /products?by_brand={brandId}&page=1`
 
 Steps:
+
 1. Obtain an observed brand ID from `GET /brands`.
 2. Send `GET /products` with `by_brand` set to that ID and `page=1`.
 
@@ -350,6 +371,7 @@ Expected HTTP status: 200
 Observable behavior: Every returned product belongs to the requested brand.
 
 Minimum assertions:
+
 - `data` is an array.
 - Every `data` item has `brand.id` equal to the requested brand ID.
 - `current_page` is the integer `1`.
@@ -365,6 +387,7 @@ Open questions: None.
 Method and path: `GET /products?by_category={categoryId}&page=1`
 
 Steps:
+
 1. Obtain a category ID from `GET /categories/tree`.
 2. Send `GET /products` with `by_category` set to that ID and `page=1`.
 
@@ -373,6 +396,7 @@ Expected HTTP status: 200
 Observable behavior: Every returned product belongs to the requested category.
 
 Minimum assertions:
+
 - `data` is an array.
 - Every `data` item has `category.id` equal to the requested category ID.
 - `current_page` is the integer `1`.
@@ -388,6 +412,7 @@ Open questions: None.
 Method and path: `GET /products?between=price,{minimum},{maximum}&sort=price,asc&page=1`
 
 Steps:
+
 1. Choose a live in-range minimum and maximum price.
 2. Send `GET /products` with `between=price,{minimum},{maximum}`, `sort=price,asc`, and `page=1`.
 
@@ -396,6 +421,7 @@ Expected HTTP status: 200
 Observable behavior: Returned products have prices inside the requested range and are ordered from lowest to highest.
 
 Minimum assertions:
+
 - `data` is an array.
 - Every returned product price is greater than or equal to the minimum.
 - Every returned product price is less than or equal to the maximum.
@@ -413,6 +439,7 @@ Open questions: None.
 Method and path: `GET /products?sort=price,asc&page=2`
 
 Steps:
+
 1. Send a GET request with ascending price sorting and `page=2`.
 
 Expected HTTP status: 200
@@ -420,6 +447,7 @@ Expected HTTP status: 200
 Observable behavior: Page 2 is returned in ascending price order and remains sorted while paginating.
 
 Minimum assertions:
+
 - `current_page` is the integer `2`.
 - `data` is an array.
 - Adjacent returned prices are in non-decreasing numeric order.
@@ -435,6 +463,7 @@ Open questions: None.
 Method and path: `GET /products?page=999`
 
 Steps:
+
 1. Send a GET request with `page=999`.
 
 Expected HTTP status: 200
@@ -442,6 +471,7 @@ Expected HTTP status: 200
 Observable behavior: The API returns an empty data array while preserving the requested current page and catalogue metadata.
 
 Minimum assertions:
+
 - `current_page` is the integer `999`.
 - `data` is an empty array.
 - `total` is an integer.
@@ -458,6 +488,7 @@ Open questions: None.
 Method and path: `GET /products/{productId}`
 
 Steps:
+
 1. Obtain a product ID from `GET /products?page=1`.
 2. Send `GET /products/{productId}` with that ID.
 
@@ -466,6 +497,7 @@ Expected HTTP status: 200
 Observable behavior: The response describes the requested product and includes nested brand and category data.
 
 Minimum assertions:
+
 - `id` equals the requested product ID.
 - `name` is a string.
 - `price` is a number.
@@ -483,6 +515,7 @@ Open questions: None.
 Method and path: `GET /products/not-a-real-product-id`
 
 Steps:
+
 1. Send a GET request for a nonexistent product ID.
 
 Expected HTTP status: 404
@@ -490,6 +523,7 @@ Expected HTTP status: 404
 Observable behavior: The API returns a JSON error message `Requested item not found`.
 
 Minimum assertions:
+
 - `message` equals `Requested item not found`.
 
 Preconditions and test data: Use a clearly nonexistent ID.
@@ -503,6 +537,7 @@ Open questions: None.
 Method and path: `GET /categories/tree` and `GET /brands`
 
 Steps:
+
 1. Send `GET /categories/tree`.
 2. Send `GET /brands`.
 
@@ -511,6 +546,7 @@ Expected HTTP status: 200
 Observable behavior: Both endpoints return arrays of catalogue reference data.
 
 Minimum assertions:
+
 - `GET /categories/tree` returns an array.
 - Every category row in the category tree has `id`, `name`, and `slug` fields.
 - Parent categories expose `sub_categories` as an array.
