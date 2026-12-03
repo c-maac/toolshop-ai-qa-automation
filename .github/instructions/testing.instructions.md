@@ -130,8 +130,8 @@ schemas, key fields, business rules, error handling, and edge cases.
 Use API tests to cover variations and combinations that would be inefficient
 or unnecessarily repetitive as UI E2E tests.
 
-Use a UI test with API validation when a user action must produce or change
-server-side state.
+Keep UI E2E tests focused on browser-visible outcomes unless an approved test
+scope explicitly specifies API-assisted setup or verification.
 
 Avoid duplicating the same scenario at both the UI and API layers unless the
 approved test scope requires it.

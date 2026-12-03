@@ -78,6 +78,8 @@ Use the following locations for project files.
 - `specs/`: Test plans produced by the Playwright planner for test
   generation.
 - `tests/`: Playwright test files.
+- `src/`: TypeScript source code for API types, schema helpers, and other
+  reusable code.
 
 ## Testing scope
 
@@ -134,6 +136,7 @@ Copilot may create or modify files under:
 
 - `specs/`
 - `tests/`
+- `src/`
 - `.github/prompts/`, only when explicitly requested
 - `.github/workflows/`, only when explicitly requested
 
@@ -147,6 +150,8 @@ Ask for approval before installing, updating, or removing npm dependencies.
 Ask for approval before running potentially destructive terminal commands.
 
 Ask for approval before creating or modifying `docs/ai-workflow.md`.
+
+src/api-types.ts and src/schema-helpers.ts may be created or modified for API schema validation.
 
 ## Documentation expectations
 
@@ -189,10 +194,8 @@ When unsure about a requirement, scope, expected behavior, test approach,
 file location, command, dependency, or permission, ask the user before
 proceeding.
 
-Do not invent requirements, business rules, expected behavior, test data,
+Do not invent requirements, business rules, expected behavior,
 commands, file locations, or project decisions.
-
-Do not treat an observed application behavior as a confirmed business rule.
 
 Label uncertain behavior as an assumption and ask for clarification before
 using it as the basis for a test.
