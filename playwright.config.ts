@@ -29,6 +29,7 @@ export default defineConfig({
     baseURL: "https://practicesoftwaretesting.com/",
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
+    testIdAttribute: "data-test",
   },
 
   /* Configure projects for chromium for now */
