@@ -36,9 +36,6 @@ Create one proposed UI test plan in the output path provided by the user.
 The test plan must include detailed coverage for every UI scenario explicitly
 listed in the approved test scope.
 
-Do not discuss, question, remove, rewrite, replace, merge, or reorder the
-user-approved UI scenarios.
-
 Use the UI scenarios as fixed input. Document an assumption only when it is
 necessary to make a scenario testable.
 
@@ -60,9 +57,8 @@ For each UI E2E scenario, include:
 - The exact user action.
 - Steps.
 - The expected route or URL change, if applicable.
-- One exact expected observable UI state or outcome.
 - The minimum necessary assertions for the approved user journey. Each
-  assertion must state one exact observable outcome.
+  assertion must state one exact observable UI state outcome.
 - Preconditions and test data needs.
 - Assumptions.
 - Open questions, only when necessary.
